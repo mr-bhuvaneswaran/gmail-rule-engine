@@ -1,3 +1,4 @@
+import os
 from apiclient import discovery
 from httplib2 import Http
 from oauth2client import file, client, tools
@@ -18,7 +19,7 @@ def AlterLabel(service, message_ids, label):
 db = mysql.connector.connect(
     host="localhost",
     user="root",
-    passwd="root",
+    passwd=os.environ.get("DB_PASSWORD", ""),
     database="gmail"
 )
 

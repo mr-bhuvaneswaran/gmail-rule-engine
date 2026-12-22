@@ -10,7 +10,7 @@
       {
         "field":"receiver",
         "predicate" : "contains",
-        "value" : "mr.bhuvanes"
+        "value" : "you@example.com"
       }
     ],
     "label" : "READ"

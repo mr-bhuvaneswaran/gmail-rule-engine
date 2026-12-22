@@ -1,3 +1,4 @@
+import os
 from apiclient import discovery
 from httplib2 import Http
 from oauth2client import file, client, tools
@@ -8,7 +9,7 @@ import mysql.connector
 db = mysql.connector.connect(
   host="localhost",
   user="root",
-  passwd="root",
+  passwd=os.environ.get("DB_PASSWORD", ""),
   database="gmail"
 )
 cursor = db.cursor()
@@ -25,7 +26,7 @@ GMAIL = discovery.build('gmail', 'v1', http=creds.authorize(Http()))
 user_id = 'me' #DEFAULT USER SELF
 
 #Replace the 'list:<receiver> Or q=<any query like from:**@gmail.com>'
-msgs = GMAIL.users().messages().list(userId='me',q='list:mr.bhuvaneswaran@gmail.com',maxResults=5).execute()
+msgs = GMAIL.users().messages().list(userId='me',q='in:inbox',maxResults=5).execute()
 
 mssg_list = msgs['messages']
 
